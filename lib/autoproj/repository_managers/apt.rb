@@ -147,6 +147,9 @@ module Autoproj
                     exist = success && !has_error
                 end
                 exist
+            rescue Errno::ENOENT => e
+                raise ConfigError, "cannot check for APT key #{key}, apt-key " \
+                                   "is not available: #{e.message}"
             end
 
             def apt_update

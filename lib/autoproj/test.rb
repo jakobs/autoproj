@@ -250,6 +250,9 @@ module Autoproj
                 Hash[
                     "RUBYOPT" => nil,
                     "GEM_HOME" => path,
+                    # Bundler sets GEM_PATH to an empty string, which hides the
+                    # gems the server needs (e.g. rdoc, a bundled gem since 4.0)
+                    "GEM_PATH" => nil,
                     "BUNDLE_GEMFILE" => nil,
                     "BUNDLER_SETUP" => nil
                 ],
@@ -260,6 +263,11 @@ module Autoproj
                 TCPSocket.new("127.0.0.1", 8808)
                 break
             rescue Errno::ECONNREFUSED
+                if (status = Process.waitpid2(@gem_server_pid, Process::WNOHANG)&.last)
+                    @gem_server_pid = nil
+                    raise "gem server exited with status #{status.exitstatus}"
+                end
+                sleep 0.1
             end
         end
 

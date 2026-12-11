@@ -240,7 +240,8 @@ module Autoproj
                         "version_control", "/path/to/file", [Hash["test" => "with_value", "type" => "git"]]
                     )
                 end
-                assert_equal "cannot make sense of the 1st entry in the version_control section of /path/to/file: {\"test\"=>\"with_value\", \"type\"=>\"git\"}", e.message
+                entry = Hash["test" => "with_value", "type" => "git"]
+                assert_equal "cannot make sense of the 1st entry in the version_control section of /path/to/file: #{entry.inspect}", e.message
             end
 
             it "raises for the shorthand for any other importer than 'none'" do
