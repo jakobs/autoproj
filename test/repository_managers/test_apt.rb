@@ -103,6 +103,14 @@ module Autoproj
                     refute subject.add_source(line)
                 end
             end
+            describe "#key_exist?" do
+                it "raises ConfigError if apt-key is not available" do
+                    flexmock(Open3).should_receive(:popen3)
+                                   .and_raise(Errno::ENOENT, "apt-key")
+                    e = assert_raises(ConfigError) { subject.key_exist?("ABC") }
+                    assert_match(/apt-key is not available/, e.message)
+                end
+            end
             describe "#install" do
                 it "does nothing if definitions are already installed" do
                     repo = "deb http://br.archive.ubuntu.com/ubuntu/ xenial main restricted"
