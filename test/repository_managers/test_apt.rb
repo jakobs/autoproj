@@ -154,6 +154,7 @@ module Autoproj
                     ]
                     @subject = flexmock(subject)
 
+                    subject.should_receive(:key_exist?).and_return(false)
                     subject.should_receive(:add_source).with(repo, nil).once.ordered
                     subject.should_receive(:add_apt_key).with(
                         "ABC",
