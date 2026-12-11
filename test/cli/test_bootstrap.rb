@@ -46,7 +46,9 @@ module Autoproj
                 describe "interactivity in #{mode} mode" do
                     it "is interactive by default" do
                         output = assert_bootstrap_is_interactive(mode: mode)
-                        assert_match(/build_option.rb:.*:in `readline': end of file reached/,
+                        # Ruby 3.3 reports readline from <internal:io>, and 3.4
+                        # changed the backtrace quoting
+                        assert_match(/in [`'](?:IO#)?readline': end of file reached/,
                                      output)
                     end
 
